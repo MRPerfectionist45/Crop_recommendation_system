@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Calendar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Add Font Awesome link -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-image: url('/static/style/cal.png'); /* Add your image path here */
+            background-size: cover; /* Ensure the image covers the entire background */
+            background-position: center; /* Center the image */
+            background-attachment: fixed; /* Make the background fixed when scrolling */
+            color: #333; /* Optional: Adjust the text color if needed */
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background-color: rgba(193, 252, 182, 0.8); 
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        td {
+            height: 60px;
+            vertical-align: middle;
+            background-color: rgba(233, 252, 229, 0.8);;
+        }
+
+        .sowing {
+            background-color: #c1e1c1;
+        }
+
+        .growing {
+            background-color: #ffcc99;
+        }
+
+        .harvesting {
+            background-color: #f8d7da;
+        }
+
+        .crop-name {
+            font-weight: bold;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .period {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Crop Calendar</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Crop</th>
+                <th>January</th>
+                <th>February</th>
+                <th>March</th>
+                <th>April</th>
+                <th>May</th>
+                <th>June</th>
+                <th>July</th>
+                <th>August</th>
+                <th>September</th>
+                <th>October</th>
+                <th>November</th>
+                <th>December</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for crop, details in crop_calendar.items() %}
+                <tr>
+                    <td class="crop-name">{{ crop }}</td>
+                    {% for month_num in range(1, 13) %}
+                        <td class="{% if crop_periods[crop][month_num]['sowing'] %}sowing
+                                    {% elif crop_periods[crop][month_num]['growing'] %}growing
+                                    {% elif crop_periods[crop][month_num]['harvesting'] %}harvesting
+                                    {% else %} {% endif %}">
+                            {% if crop_periods[crop][month_num]['sowing'] %}
+                                <span class="period"><i class="fas fa-seedling"></i> Sowing</span>
+                            {% elif crop_periods[crop][month_num]['growing'] %}
+                                <span class="period"><i class="fas fa-leaf"></i> Growing</span>
+                            {% elif crop_periods[crop][month_num]['harvesting'] %}
+                            <span class="period"><i class="fas fa-tractor"></i> Harvesting</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

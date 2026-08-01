@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/myhome.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="{{ url_for('crop_calendar_view') }}">Crop Calendar</a></li> 
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h1>Welcome to Crop Recommendation System</h1>
+        <p style="color: black;">Discover the best crops to grow based on soil nutrients, weather conditions, and more.</p>
+        <h2 style="color:black;">Click the following button for crop recommendation</h2>
+    </main>
+    
+    <form action="/predict" method="GET">
+        <input type="submit" id="predict" name="Predict" value="Predict">
+    </form>    
+</body>
+</html>

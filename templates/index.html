@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/first.css') }}">
+</head>
+<body>
+    <h1>Crop Recommendation System</h1>
+
+    <p class="chat-container">
+        <a href="{{ url_for('chat') }}" class="chat-link">Chat with AI</a>
+    </p>
+
+    <form action="/form" method="POST">
+        <label for="Nitrogen">Nitrogen (0–140):</label>
+        <input type="text" id="Nitrogen" name="Nitrogen" required><br>
+
+        <label for="Phosphorous">Phosphorous (5–100):</label>
+        <input type="text" id="Phosphorous" name="Phosphorous" required><br>
+
+        <label for="potassium">Potassium (5–140):</label>
+        <input type="text" id="potassium" name="potassium" required><br>
+
+        <label for="Temperature">Temperature in °C (10–45):</label>
+        <input type="text" id="Temperature" name="Temperature" required><br>
+
+        <label for="Humidity">Humidity % (20–100):</label>
+        <input type="text" id="Humidity" name="Humidity" required><br>
+
+        <label for="ph">pH (3.5–9.5):</label>
+        <input type="text" id="ph" name="ph" required><br>
+
+        <label for="Rainfall">Rainfall in mm (20–300):</label>
+        <input type="text" id="Rainfall" name="Rainfall" required><br>
+
+        <input type="submit" id="predict" name="Predict" value="Predict">
+    </form>
+</body>
+</html>

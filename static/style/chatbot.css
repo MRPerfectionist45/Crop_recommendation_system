@@ -1,0 +1,88 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-image: url('farm.png'); /* Background image */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #2F4F4F; /* Dark Slate Gray for text */
+}
+
+/* Chatbox Styling */
+#chatbox {
+    width: 50%;
+    margin: auto;
+    border: 2px solid #6B8E23; /* Olive Green for a natural look */
+    padding: 15px;
+    height: 400px;
+    overflow-y: auto;
+    background: rgba(162, 197, 121, 0.85); /* Muted Green with slight transparency */
+    color: #2F4F4F; /* Dark Slate Gray for contrast */
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Subtle depth effect */
+}
+
+/* Input Field Styling */
+#userInput {
+    width: 65%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #6B8E23; /* Olive Green */
+    background: #FAF3E0; /* Light Cream */
+    color: #2F4F4F; /* Dark Slate Gray */
+    font-size: 16px;
+}
+
+/* Send Button Styling */
+button {
+    padding: 10px 15px;
+    cursor: pointer;
+    background: #6B8E23; /* Olive Green */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #556B2F; /* Dark Olive Green */
+}
+
+/* Chat Message Styling */
+.chat-message {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 8px;
+    max-width: 80%;
+    text-align: left;
+}
+
+/* Farmer Messages */
+.Farmer-message {
+    background: #A2C579; /* Muted Green */
+    color: #2F4F4F; /* Dark Slate Gray */
+    padding: 14px; /* More spacing */
+    margin: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+    font-size: 28px; /* Increased font size */
+    text-align: left;
+    border: 2px solid #6B8E23; /* Olive Green */
+}
+
+/* Agriculture Assistant Messages */
+.Agriculture-Assistant-message {
+    background: #FAF3E0; /* Light Cream */
+    color: #3E2723; /* Dark Brown */
+    padding: 14px;
+    margin: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+    font-size: 28px; /* Increased font size */
+    text-align: left;
+    border: 2px solid #8B5E3C; /* Warm Brown */
+}
+

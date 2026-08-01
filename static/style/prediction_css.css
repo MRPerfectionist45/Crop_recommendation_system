@@ -1,0 +1,75 @@
+/* General body styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Light gray background */
+    color: #333; /* Dark text color for contrast */
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h4 {
+    font-size: 30px;
+    color: #333;
+    margin: 20px 0;
+}
+
+/* Shift the text slightly upwards */
+h4:first-of-type {
+    font-weight: 32px;
+    color: #000700; /* Green color for the first heading */
+    margin-top: -27px; /* Shift up slightly */
+    font-weight: bold;
+}
+
+h4:nth-of-type(2) {
+    font-size: 32px;
+    color: #000808; /* Teal color for the second heading */
+    margin-top: -27px; /* Shift up slightly */
+    font-weight: bold;
+}
+
+h4:nth-of-type(3) {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0d0300; /* Orange color for the prediction result */
+    margin-top: -27px; /* Shift up slightly */
+}
+
+br {
+    margin: 20px 0;
+}
+
+/* Additional styling for overall layout */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full height viewport */
+    background-image: url('background.png'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+h4 {
+    margin: 10px 0;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.8); /* White with slight transparency */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h4 {
+        font-size: 18px; /* Smaller text on mobile devices */
+    }
+
+    .container {
+        padding: 20px;
+    }
+}

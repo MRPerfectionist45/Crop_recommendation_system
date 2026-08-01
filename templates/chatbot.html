@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/chatbot.css') }}">
+</head>
+<body>
+    <h1>Farmer's Chatbot</h1>
+    
+    <div id="chatbox">
+        <div id="chat"></div>
+        <input type="text" id="userInput" placeholder="Ask a question...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let userText = document.getElementById("userInput").value;
+            let chat = document.getElementById("chat");
+            
+            if (userText === "") return;
+
+            // Add user message to chat
+            chat.innerHTML += `<p><strong>Farmer:</strong> ${userText}</p>`;
+            
+            // Send user message to backend
+            fetch("/chatbot", {
+                method: "POST",
+                body: JSON.stringify({ message: userText }),
+                headers: { "Content-Type": "application/json" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                chat.innerHTML += `<p><strong>Agriculture Assistant:</strong> ${data.response}</p>`;
+            });
+
+            document.getElementById("userInput").value = "";
+        }
+    </script>
+</body>
+</html>
